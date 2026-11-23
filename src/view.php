@@ -65,7 +65,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="gh-header <?= $transparent ? 'gh-header--transparent' : '' ?>" id="ghHeader">
   <div class="container gh-header__row">
     <a class="gh-brand" href="/" aria-label="Green Homes home">
-      <img src="/assets/img/logo-new.png?v=2" alt="Green Homes" style="height: 52px; width: auto; display: block;" />
+      <img src="/assets/img/logo-new.png?v=3" alt="Green Homes" style="height: 52px; width: auto; display: block;" />
     </a>
     <button class="gh-nav__toggle" type="button" aria-expanded="false" aria-controls="ghNav" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -106,7 +106,7 @@ function gh_footer(): void
   <div class="container gh-footer__grid">
     <div>
       <a class="gh-brand gh-brand--footer" href="/">
-        <img src="/assets/img/logo-new.png?v=2" alt="Green Homes" style="height: 56px; width: auto; display: block;" />
+        <img src="/assets/img/logo-white.png?v=3" alt="Green Homes" style="height: 56px; width: auto; display: block;" />
       </a>
       <p class="gh-footer__about">Design-to-build home construction in Siliguri and North Bengal. Transparent pricing, quality checks at every stage, on-time delivery.</p>
       <div class="gh-footer__social">

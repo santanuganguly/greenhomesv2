@@ -616,6 +616,12 @@ p {
   font-size: 13px;
 }
 
+.gh-brand--footer img {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
 .gh-brand--footer .gh-brand__name {
   color: #fff;
 }
