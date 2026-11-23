@@ -46,7 +46,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title><?= htmlspecialchars($title) ?> | Green Homes</title>
 <meta name="description" content="<?= htmlspecialchars($description) ?>" />
-<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=3" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png?v=4" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png?v=4" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=4" />
+<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=4" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
