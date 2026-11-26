@@ -17,7 +17,7 @@ function gh_header(array $data): void
 {
     $title = $data['title'] ?? 'Green Homes';
     $active = $data['active'] ?? '';
-    $description = $data['description'] ?? 'Green Homes by Green Hill Group: design-to-build home construction in Siliguri and North Bengal.';
+    $description = $data['description'] ?? 'Green Homes by Green Hill Group: bespoke design-to-build home construction in Siliguri and North Bengal.';
     $transparent = $data['transparent'] ?? false;
     $user = current_user();
     $GLOBALS['gh_page_js'] = $data['js'] ?? null;
@@ -53,14 +53,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=4" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/theme.css?v=4" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/theme.css?v=7" />
 <?php if (!empty($data['css'])): ?>
-<link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($data['css']) ?>.css?v=4" />
+<link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($data['css']) ?>.css?v=7" />
 <?php endif; ?>
 <meta name="google-site-verification" content="mDPNFwpTTJaWW1rNSbBk4Tts_BFhB0si-rBSf5yeeNM" />
 </head>
-<body>
+<body class="<?= $transparent ? 'has-transparent-header' : '' ?>">
+<div class="gh-scroll-progress" aria-hidden="true"></div>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8RKR9SR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -69,7 +70,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="gh-header <?= $transparent ? 'gh-header--transparent' : '' ?>" id="ghHeader">
   <div class="container gh-header__row">
     <a class="gh-brand" href="/" aria-label="Green Homes home">
-      <img src="/assets/img/logo-new.png?v=3" alt="Green Homes" style="height: 52px; width: auto; display: block;" />
+      <?php if ($transparent): ?>
+        <img class="gh-brand__logo--light" src="/assets/img/logo-white.png?v=3" alt="Green Homes" />
+        <img class="gh-brand__logo--dark" src="/assets/img/logo-new.png?v=3" alt="" aria-hidden="true" />
+      <?php else: ?>
+        <img src="/assets/img/logo-new.png?v=3" alt="Green Homes" />
+      <?php endif; ?>
     </a>
     <button class="gh-nav__toggle" type="button" aria-expanded="false" aria-controls="ghNav" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -78,7 +84,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/" class="<?= $active === 'home' ? 'is-active' : '' ?>">Home</a>
       <a href="/services" class="<?= $active === 'services' ? 'is-active' : '' ?>">Services</a>
       <a href="/estimator" class="<?= $active === 'estimator' ? 'is-active' : '' ?>">Cost Estimator</a>
-      
       <a href="/how-it-works" class="<?= $active === 'how' ? 'is-active' : '' ?>">How it Works</a>
       <a href="/about" class="<?= $active === 'about' ? 'is-active' : '' ?>">About</a>
       <a href="/contact" class="<?= $active === 'contact' ? 'is-active' : '' ?>">Contact</a>
@@ -110,9 +115,9 @@ function gh_footer(): void
   <div class="container gh-footer__grid">
     <div>
       <a class="gh-brand gh-brand--footer" href="/">
-        <img src="/assets/img/logo-white.png?v=3" alt="Green Homes" style="height: 56px; width: auto; display: block;" />
+        <img src="/assets/img/logo-white.png?v=3" alt="Green Homes" />
       </a>
-      <p class="gh-footer__about">Design-to-build home construction in Siliguri and North Bengal. Transparent pricing, quality checks at every stage, on-time delivery.</p>
+      <p class="gh-footer__about">Architectural design-to-build residences in Siliguri and North Bengal. Locked per-sqft pricing, 470+ documented stage checks, and a 5-year structural warranty.</p>
       <div class="gh-footer__social">
         <a href="https://www.facebook.com/profile.php?id=61593082011180" target="_blank" rel="noopener noreferrer" aria-label="Green Homes on Facebook" class="gh-social-btn" title="Facebook">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -132,16 +137,15 @@ function gh_footer(): void
       <h4>Services</h4>
       <ul class="gh-footer__list">
         <li><a href="/services#home">Home construction</a></li>
-        <li><a href="/services#renovation">Renovation</a></li>
-        <li><a href="/services#architecture">Architecture &amp; interior</a></li>
+        <li><a href="/services#renovation">Renovation &amp; expansion</a></li>
         <li><a href="/services#commercial">Commercial construction</a></li>
+        <li><a href="/estimator">Cost estimator</a></li>
       </ul>
     </div>
     <div>
       <h4>Company</h4>
       <ul class="gh-footer__list">
-        <li><a href="/about">About</a></li>
-        
+        <li><a href="/about">About Green Homes</a></li>
         <li><a href="/how-it-works">How it works</a></li>
         <li><a href="https://greenhillgroup.in" rel="noopener" target="_blank">Green Hill Group ↗</a></li>
         <li><a href="/careers">Careers</a></li>
@@ -165,13 +169,13 @@ function gh_footer(): void
     </div>
   </div>
 </footer>
-<script src="/assets/js/animations.js" defer></script>
-<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/animations.js?v=7" defer></script>
+<script src="/assets/js/header.js?v=7" defer></script>
 <?php if (!empty($GLOBALS['gh_page_js'])): ?>
-<script src="/assets/js/<?= htmlspecialchars($GLOBALS['gh_page_js']) ?>.js" defer></script>
+<script src="/assets/js/<?= htmlspecialchars($GLOBALS['gh_page_js']) ?>.js?v=7" defer></script>
 <?php endif; ?>
 <a href="https://wa.me/919046665254" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 448 512" style="width: 32px; height: 32px; fill: white;">
+  <svg viewBox="0 0 448 512" aria-hidden="true">
     <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.3 5.7 23.6 9.2 31.7 11.7 15.5 4.9 29.7 4.2 41 2.5 12.5-1.9 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
   </svg>
 </a>
@@ -191,7 +195,7 @@ function gh_404(): void
     ?>
 <section class="gh-section">
   <div class="container" style="text-align:center;padding:80px 0;">
-    <h1 style="font-family:var(--font-display);font-size:48px;color:var(--gh-green-700);">404</h1>
+    <h1 style="font-family:var(--font-display);font-size:48px;color:var(--gh-green-900);">404</h1>
     <p style="color:var(--gh-ink-soft);margin:8px 0 24px;">The page you’re looking for doesn’t exist.</p>
     <a href="/" class="gh-btn gh-btn--primary">Back to home</a>
   </div>

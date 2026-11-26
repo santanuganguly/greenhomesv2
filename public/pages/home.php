@@ -54,138 +54,288 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form'] ?? '') === 'lead') 
     }
 }
 
-gh_header(['title' => 'Green Homes: Turnkey Home Construction in Siliguri', 'active' => 'home', 'css' => 'home', 'transparent' => true]);
+gh_header(['title' => 'Green Homes: Bespoke Turnkey Home Construction in Siliguri', 'active' => 'home', 'css' => 'home', 'transparent' => true]);
 ?>
 
-<!-- Hero Section -->
+<!-- Full-Bleed Architectural Hero -->
 <section class="hero">
+  <div class="hero__backdrop" aria-hidden="true">
+    <img src="/assets/img/hero-villa.jpg?v=4" alt="" fetchpriority="high" />
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
   <div class="container hero__grid">
     <div class="reveal reveal-left">
       <span class="gh-eyebrow">Siliguri · North Bengal</span>
-      <h1>Trusted Home Builders in Siliguri</h1>
-      <p class="lead">We handle everything from building plans and government approvals to final handover, with fixed pricing, regular quality checks, and no hidden costs.</p>
-      
-      <div class="hero__image-wrapper">
-        <img src="/assets/img/hero-villa.jpg?v=4" alt="Modern luxury custom villa design and construction in Siliguri" />
+      <h1>Trusted Home Builders, <em>Crafted</em> for Generations</h1>
+      <p class="lead">From bespoke architectural concepts and municipal sanctions to final key handover—we build enduring residences across North Bengal with locked per-sqft pricing and 470+ stage inspections.</p>
+
+      <div class="hero__actions">
+        <a href="/estimator" class="gh-btn gh-btn--gold gh-btn--lg">Estimate Build Cost</a>
+        <a href="/services" class="gh-btn gh-btn--ghost gh-btn--lg">Explore Services</a>
+      </div>
+
+      <div class="hero__specs" aria-label="Core engineering guarantees">
+        <div>
+          <span class="hero__spec-label">Pricing</span>
+          <span class="hero__spec-val">Locked from ₹1,950 / sqft</span>
+        </div>
+        <div>
+          <span class="hero__spec-label">Quality Control</span>
+          <span class="hero__spec-val">470+ Checks Per Floor</span>
+        </div>
+        <div>
+          <span class="hero__spec-label">Protection</span>
+          <span class="hero__spec-val">5-Year Structural Warranty</span>
+        </div>
       </div>
     </div>
-    
+
     <div class="hero__form-card reveal reveal-right" style="transition-delay: 0.1s;">
+      <span class="hero__form-kicker">Turnkey Advisory</span>
       <h3>Request Site Consultation</h3>
-      <p style="font-size: 13.5px; color: var(--gh-muted); margin-bottom: 20px;">Same-day feasibility review and preliminary cost estimate.</p>
-      
-      <form class="gh-form" method="post" action="/">
+      <p class="hero__form-sub">Same-day feasibility review and preliminary cost breakdown.</p>
+
+      <form class="gh-form" method="post" action="/" aria-label="Hero site consultation request">
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars(csrf_token()) ?>" />
         <input type="hidden" name="form" value="lead" />
-        
+
         <?php if ($leadOk): ?>
-          <div class="gh-form__ok" style="margin-bottom: 16px;">Request received. A senior project manager will call you back.</div>
+          <div class="gh-form__ok" role="status">Request received. A senior project manager will call you back.</div>
         <?php elseif ($leadError): ?>
-          <div class="gh-form__error" style="margin-bottom: 16px;"><?= htmlspecialchars($leadError) ?></div>
+          <div class="gh-form__error" role="alert"><?= htmlspecialchars($leadError) ?></div>
         <?php endif; ?>
-        
+
         <div class="gh-field">
           <label for="hero-name">Full Name</label>
           <input id="hero-name" name="name" type="text" required autocomplete="name" enterkeyhint="next" value="<?= htmlspecialchars($leadName) ?>" placeholder="e.g. Ronit Sharma" />
         </div>
-        
-        <div class="gh-field" style="margin-top: 14px;">
+
+        <div class="gh-field">
           <label for="hero-phone">Phone Number</label>
           <input id="hero-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" enterkeyhint="next" value="<?= htmlspecialchars($leadPhone) ?>" placeholder="+91 98765 43210" />
         </div>
-        
-        <div class="gh-field" style="margin-top: 14px;">
+
+        <div class="gh-field">
           <label for="hero-city">Plot Location (City / Town)</label>
           <input id="hero-city" name="city" type="text" required enterkeyhint="done" value="<?= htmlspecialchars($leadCity) ?>" placeholder="Siliguri, Jalpaiguri, Matigara..." />
         </div>
-        
-        <button class="gh-btn gh-btn--primary gh-btn--block gh-btn--lg" type="submit" style="margin-top: 24px; width: 100%;">Book Consultation</button>
-        
-        <p style="font-size: 12px; color: var(--gh-muted); margin-top: 16px; line-height: 1.4; text-align: center;">
-          Direct communication with our senior engineering team. No sales cold calls.
-        </p>
+
+        <button class="gh-btn gh-btn--gold gh-btn--block gh-btn--lg" type="submit">Book Consultation</button>
+
+        <p class="hero__form-note">Direct review by our senior civil engineering team. No cold calls.</p>
       </form>
     </div>
   </div>
 </section>
 
-<!-- Services Section -->
-<section class="gh-section gh-section--soft">
+<!-- Architectural Metrics Ledger -->
+<section class="metrics-bar" aria-label="Key milestones and guarantees">
+  <div class="container metrics-bar__grid reveal-stagger">
+    <div class="metric-item">
+      <span class="metric-item__val">2010</span>
+      <span class="metric-item__label">Green Hill Group Heritage</span>
+      <span class="metric-item__sub">15+ years of regional delivery</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-item__val">470+</span>
+      <span class="metric-item__label">Quality Checkpoints</span>
+      <span class="metric-item__sub">Documented &amp; photographed per floor</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-item__val">100%</span>
+      <span class="metric-item__label">Fixed-Price Contract</span>
+      <span class="metric-item__sub">Line-item bill of materials upfront</span>
+    </div>
+    <div class="metric-item">
+      <span class="metric-item__val">5 Years</span>
+      <span class="metric-item__label">Written Structural Warranty</span>
+      <span class="metric-item__sub">Backed by milestone accountability</span>
+    </div>
+  </div>
+</section>
+
+<!-- Modern Asymmetric Bento Services Section -->
+<section class="gh-section" id="services">
   <div class="container">
     <div class="gh-section__head reveal reveal-up">
-      <span class="gh-eyebrow">Services</span>
+      <span class="gh-eyebrow">Practice Areas</span>
       <h2>Complete Construction Solutions for Every Need</h2>
-      <p>Home design-to-build, plus renovation and commercial work, all under one team.</p>
+      <p>Custom residences, thoughtful structural renovations, and commercial spaces—delivered under one engineering roof.</p>
     </div>
-    <div class="gh-grid gh-grid--3 reveal-stagger">
-      <a href="/services#home" class="service-card">
-        <h3>Home construction</h3>
-        <p>Villas, duplexes, and independent bungalows priced per square foot with a dedicated project engineer from site survey to key handover.</p>
-        <span class="service-card__cta">Explore home builds</span>
+
+    <div class="bento-services reveal-stagger">
+      <a href="/services#home" class="bento-card bento-card--feature">
+        <div class="bento-card__img">
+          <img src="/assets/img/service-home-construction.jpg?v=2" alt="Custom residential villa built in North Bengal" loading="lazy" />
+        </div>
+        <div class="bento-card__scrim" aria-hidden="true"></div>
+        <div class="bento-card__top">
+          <span class="bento-card__index">01</span>
+          <span class="bento-card__tag">Flagship Turnkey</span>
+        </div>
+        <div class="bento-card__body">
+          <h3>Home Construction</h3>
+          <p>Bespoke villas, duplexes, and independent bungalows priced per square foot with a dedicated project engineer from site survey and SMC/SJDA approvals to key handover.</p>
+          <span class="bento-card__cta">Explore home builds</span>
+        </div>
       </a>
-      <a href="/services#renovation" class="service-card">
-        <h3>Renovation</h3>
-        <p>Upgrade your old house with extra rooms, stronger structures, modern layouts, and complete repairs, all managed smoothly by our team.</p>
-        <span class="service-card__cta">Plan a renovation</span>
+
+      <a href="/services#renovation" class="bento-card">
+        <div class="bento-card__img">
+          <img src="/assets/img/service-renovation.jpg?v=2" alt="Modern residential kitchen renovation and structural remodeling" loading="lazy" />
+        </div>
+        <div class="bento-card__scrim" aria-hidden="true"></div>
+        <div class="bento-card__top">
+          <span class="bento-card__index">02</span>
+          <span class="bento-card__tag">Remodeling</span>
+        </div>
+        <div class="bento-card__body">
+          <h3>Renovation &amp; Expansion</h3>
+          <p>Vertical floor additions, structural strengthening, and modern interior upgrades managed seamlessly.</p>
+          <span class="bento-card__cta">Plan a renovation</span>
+        </div>
       </a>
-      <a href="/services#commercial" class="service-card">
-        <h3>Commercial construction</h3>
-        <p>Retail stores, clinics, offices, and commercial buildings built on time so you can open for business without costly delays.</p>
-        <span class="service-card__cta">Review commercial work</span>
+
+      <a href="/services#commercial" class="bento-card">
+        <div class="bento-card__img">
+          <img src="/assets/img/service-commercial.jpg?v=2" alt="Corporate office and commercial interior construction" loading="lazy" />
+        </div>
+        <div class="bento-card__scrim" aria-hidden="true"></div>
+        <div class="bento-card__top">
+          <span class="bento-card__index">03</span>
+          <span class="bento-card__tag">Commercial</span>
+        </div>
+        <div class="bento-card__body">
+          <h3>Commercial Construction</h3>
+          <p>Offices, clinics, and retail spaces built to West Bengal building &amp; fire bylaws on locked timelines.</p>
+          <span class="bento-card__cta">Review commercial work</span>
+        </div>
       </a>
     </div>
   </div>
 </section>
 
-<!-- Why Green Homes Section (Four Promises) -->
-<section class="gh-section">
+<!-- Why Green Homes Section (Unified Hairline Architectural Grid) -->
+<section class="gh-section gh-section--soft">
   <div class="container">
     <div class="gh-section__head reveal reveal-up">
       <span class="gh-eyebrow">Why Green Homes</span>
       <h2>Built on four promises</h2>
+      <p>Institutional engineering discipline from Green Hill Group—clear costs, daily site transparency, and zero guesswork.</p>
     </div>
-    <div class="pillars reveal-stagger">
-      <div class="pillar">
-        <div class="pillar__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <polyline points="12 6 12 12 16 14"/>
-          </svg>
+
+    <div class="pillars-grid reveal-stagger">
+      <div class="pillar-cell">
+        <div class="pillar-cell__top">
+          <span class="pillar-cell__num">01</span>
+          <div class="pillar-cell__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
         </div>
         <h3>Transparent pricing</h3>
         <p>Per-sqft rates and a complete bill of materials up front. No surprise change orders, ever.</p>
       </div>
 
-      <div class="pillar">
-        <div class="pillar__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
+      <div class="pillar-cell">
+        <div class="pillar-cell__top">
+          <span class="pillar-cell__num">02</span>
+          <div class="pillar-cell__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
         </div>
         <h3>Quality at every stage</h3>
         <p>470+ documented quality checks per floor, with photos and sign-offs in your dashboard.</p>
       </div>
 
-      <div class="pillar">
-        <div class="pillar__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-            <polyline points="16 7 22 7 22 13"/>
-          </svg>
+      <div class="pillar-cell">
+        <div class="pillar-cell__top">
+          <span class="pillar-cell__num">03</span>
+          <div class="pillar-cell__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
         </div>
         <h3>On-time handover</h3>
         <p>Milestone-tracked schedule with daily site photos. Delays trigger credit, not excuses.</p>
       </div>
 
-      <div class="pillar">
-        <div class="pillar__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
+      <div class="pillar-cell">
+        <div class="pillar-cell__top">
+          <span class="pillar-cell__num">04</span>
+          <div class="pillar-cell__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
         </div>
         <h3>5 years warranty</h3>
-        <p>Complete peace of mind with a comprehensive 5-year warranty on structure and workmanship for your home.</p>
+        <p>Complete peace of mind with a comprehensive 5-year warranty on structure and workmanship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transparent Packages Overview -->
+<section class="gh-section" id="packages">
+  <div class="container">
+    <div class="gh-section__head reveal reveal-up">
+      <span class="gh-eyebrow">Specifications &amp; Rates</span>
+      <h2>Four Tailored Construction Packages</h2>
+      <p>Inclusive of GST, architectural drawings, structural engineering, materials, labor, and dedicated project supervision.</p>
+    </div>
+    <div class="pkg-grid reveal-stagger">
+      <div class="pkg-card">
+        <span class="pkg-card__tier">Essential</span>
+        <h3>Essential Plan</h3>
+        <div class="pkg-card__price">₹1,950 <span>/ sqft</span></div>
+        <ul>
+          <li>Reliable &amp; functional specification</li>
+          <li>Standard brick, sand &amp; cement</li>
+          <li>Complete structural &amp; MEP scope</li>
+        </ul>
+        <a href="/estimator?package=essential" class="gh-btn gh-btn--ghost gh-btn--sm">Estimate Essential</a>
+      </div>
+      <div class="pkg-card pkg-card--featured">
+        <span class="pkg-card__tier">Most Popular</span>
+        <h3>Comfort Plan</h3>
+        <div class="pkg-card__price">₹2,100 <span>/ sqft</span></div>
+        <ul>
+          <li>Balanced design &amp; elevated finishes</li>
+          <li>Premium sand, cement &amp; Fe550 steel</li>
+          <li>470+ floor quality checks included</li>
+        </ul>
+        <a href="/estimator?package=comfort" class="gh-btn gh-btn--gold gh-btn--sm">Estimate Comfort</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-card__tier">Elevated</span>
+        <h3>Elegance Plan</h3>
+        <div class="pkg-card__price">₹2,250 <span>/ sqft</span></div>
+        <ul>
+          <li>Stylish architectural finish palette</li>
+          <li>Full modular kitchen &amp; chimney</li>
+          <li>Designer sanitary &amp; tile upgrades</li>
+        </ul>
+        <a href="/estimator?package=elegance" class="gh-btn gh-btn--ghost gh-btn--sm">Estimate Elegance</a>
+      </div>
+      <div class="pkg-card">
+        <span class="pkg-card__tier">Bespoke</span>
+        <h3>Signature Plan</h3>
+        <div class="pkg-card__price">₹2,500 <span>/ sqft</span></div>
+        <ul>
+          <li>Flagship luxury architectural finishes</li>
+          <li>Smart home automation &amp; fittings</li>
+          <li>Dedicated senior design director</li>
+        </ul>
+        <a href="/estimator?package=signature" class="gh-btn gh-btn--ghost gh-btn--sm">Estimate Signature</a>
       </div>
     </div>
   </div>
@@ -195,65 +345,75 @@ gh_header(['title' => 'Green Homes: Turnkey Home Construction in Siliguri', 'act
 <section class="gh-section gh-section--soft">
   <div class="container">
     <div class="gh-section__head reveal reveal-up">
-      <span class="gh-eyebrow">Process</span>
+      <span class="gh-eyebrow">Blueprint Process</span>
       <h2>From first call to keys in your hand</h2>
-      <p>Six steps. No guesswork. <a href="/how-it-works" style="color: var(--gh-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px;">See the full process &rarr;</a></p>
+      <p>Six disciplined steps. Zero ambiguity. <a href="/how-it-works" style="color: var(--gh-green-800); font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">Explore full deliverables &rarr;</a></p>
     </div>
 
     <div class="home-process-grid reveal-stagger">
-      <!-- 01 -->
       <div class="home-step">
-        <div class="home-step__num">01</div>
+        <div class="home-step__top">
+          <span class="home-step__tag">Phase 01</span>
+          <span class="home-step__num">01</span>
+        </div>
         <h3>Share your requirement</h3>
         <p>Tell us your plot, budget, and timeline, over a 20-minute call or the form below.</p>
       </div>
-
-      <!-- 02 -->
       <div class="home-step">
-        <div class="home-step__num">02</div>
+        <div class="home-step__top">
+          <span class="home-step__tag">Phase 02</span>
+          <span class="home-step__num">02</span>
+        </div>
         <h3>Site visit &amp; design</h3>
         <p>Our architect visits, measures, and prepares 2D/3D plans for your approval.</p>
       </div>
-
-      <!-- 03 -->
       <div class="home-step">
-        <div class="home-step__num">03</div>
+        <div class="home-step__top">
+          <span class="home-step__tag">Phase 03</span>
+          <span class="home-step__num">03</span>
+        </div>
         <h3>Fixed-price contract</h3>
         <p>You get a per-sqft quote, a milestone schedule, and a single project manager.</p>
       </div>
-
-      <!-- 04 -->
       <div class="home-step">
-        <div class="home-step__num">04</div>
+        <div class="home-step__top">
+          <span class="home-step__tag">Phase 04</span>
+          <span class="home-step__num">04</span>
+        </div>
         <h3>Construction</h3>
         <p>Daily site photos, weekly quality-check reports, milestone-based payments.</p>
       </div>
-
-      <!-- 05 -->
       <div class="home-step">
-        <div class="home-step__num">05</div>
+        <div class="home-step__top">
+          <span class="home-step__tag">Phase 05</span>
+          <span class="home-step__num">05</span>
+        </div>
         <h3>Quality audit</h3>
         <p>Independent 470+ checkpoint audit before handover. Snags fixed at our cost.</p>
       </div>
-
-      <!-- 06 -->
       <div class="home-step">
-        <div class="home-step__num">06</div>
+        <div class="home-step__top">
+          <span class="home-step__tag">Phase 06</span>
+          <span class="home-step__num">06</span>
+        </div>
         <h3>Move in</h3>
-        <p>Keys, manuals, and a comprehensive 5-year warranty.</p>
+        <p>Keys, manuals, and a comprehensive 5-year structural warranty.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ Section -->
+<!-- Editorial Split FAQ Section -->
 <section class="gh-section">
-  <div class="container">
-    <div class="gh-section__head reveal reveal-up">
+  <div class="container faq-layout">
+    <div class="faq-intro reveal reveal-left">
       <span class="gh-eyebrow">FAQ</span>
       <h2>Common questions, answered</h2>
+      <p>Everything homeowners ask before locking a turnkey construction contract in Siliguri or the hills.</p>
+      <a href="/contact" class="gh-btn gh-btn--primary">Ask an Engineer Directly</a>
     </div>
-    <div class="faq reveal reveal-up" style="transition-delay: 0.1s;">
+
+    <div class="faq reveal reveal-right" style="transition-delay: 0.08s;">
       <details open>
         <summary>What is included in a per-sqft quote?</summary>
         <p>Everything: design, materials, labor, plumbing &amp; electrical, doors &amp; windows, finishes, and project management. We send a line-item breakdown with your contract so you can see exactly what you are paying for.</p>
@@ -276,7 +436,7 @@ gh_header(['title' => 'Green Homes: Turnkey Home Construction in Siliguri', 'act
       </details>
       <details>
         <summary>How long does a typical home take?</summary>
-        <p>A 2,000 sqft home in our Classic package typically takes 7 to 9 months from breaking ground, weather permitting. Your contract states a guaranteed handover date with delay credits.</p>
+        <p>A 2,000 sqft home in our Comfort package typically takes 7 to 9 months from breaking ground, weather permitting. Your contract states a guaranteed handover date with delay credits.</p>
       </details>
       <details>
         <summary>Can I supply my own materials?</summary>
@@ -294,26 +454,26 @@ gh_header(['title' => 'Green Homes: Turnkey Home Construction in Siliguri', 'act
   </div>
 </section>
 
-<!-- Lead Request Section -->
+<!-- Deep Forest Blueprint Lead Request Section -->
 <section class="lead-band" id="lead">
   <div class="container lead-band__grid">
     <div class="reveal reveal-left">
-      <span class="gh-eyebrow" style="color:var(--gh-green-200);">Consultation</span>
+      <span class="gh-eyebrow">Consultation</span>
       <h2>Discuss your plot and construction goals with a project engineer.</h2>
-      <p>Direct technical review. We evaluate your plot dimensions and provide preliminary feasibility estimates.</p>
-      <ul style="margin-top:24px;list-style:none;display:flex;flex-direction:column;gap:10px;color:rgba(255,255,255,.9);font-size:14.5px;">
-        <li>✓ Fixed-price proposal delivered within 7 days of site inspection</li>
-        <li>✓ Complimentary initial plot consultation</li>
-        <li>✓ Direct consultation with a licensed civil engineer</li>
+      <p>Direct technical review. We evaluate your plot dimensions, setback bylaws, and provide preliminary feasibility estimates.</p>
+      <ul class="lead-band__points">
+        <li><span>✓</span> Fixed-price proposal delivered within 7 days of site inspection</li>
+        <li><span>✓</span> Complimentary initial plot feasibility consultation</li>
+        <li><span>✓</span> Direct guidance from a licensed civil engineer</li>
       </ul>
     </div>
-    <form class="gh-form gh-card reveal reveal-right" style="transition-delay: 0.1s;" method="post" action="#lead">
+    <form class="gh-form gh-card reveal reveal-right" style="transition-delay: 0.1s;" method="post" action="#lead" aria-label="Bottom project consultation form">
       <input type="hidden" name="_csrf" value="<?= htmlspecialchars(csrf_token()) ?>" />
       <input type="hidden" name="form" value="lead" />
       <?php if ($leadOk): ?>
-        <div class="gh-form__ok">Consultation request logged. We will reach out shortly.</div>
+        <div class="gh-form__ok" role="status">Consultation request logged. We will reach out shortly.</div>
       <?php elseif ($leadError): ?>
-        <div class="gh-form__error"><?= htmlspecialchars($leadError) ?></div>
+        <div class="gh-form__error" role="alert"><?= htmlspecialchars($leadError) ?></div>
       <?php endif; ?>
       <div class="gh-form__row gh-form__row--2">
         <div class="gh-field">

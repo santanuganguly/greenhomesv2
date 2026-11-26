@@ -2,14 +2,18 @@
 require_once __DIR__ . '/../../src/view.php';
 gh_header(['title' => 'How it Works: Construction Process', 'active' => 'how', 'css' => 'home']);
 ?>
-<section class="gh-section">
+<section class="gh-section gh-section--soft" style="padding: 72px 0 52px;">
   <div class="container">
-    <div class="gh-section__head reveal reveal-up">
+    <div class="gh-section__head reveal reveal-up" style="margin-bottom: 0;">
       <span class="gh-eyebrow">Construction Process</span>
       <h1>From plot survey to key handover</h1>
       <p>Six structured milestones with locked per-sqft pricing, contractual completion dates, and single-point engineering accountability.</p>
     </div>
+  </div>
+</section>
 
+<section class="gh-section">
+  <div class="container">
     <div class="process reveal-stagger">
       <!-- Stage 01 -->
       <div class="step">
@@ -99,6 +103,30 @@ gh_header(['title' => 'How it Works: Construction Process', 'active' => 'how', '
           <li>Comprehensive 5-year warranty</li>
           <li>Direct phone line to your PM for year one</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="process-trust reveal reveal-up">
+      <div class="process-trust__item">
+        <span class="process-trust__icon">✓</span>
+        <div>
+          <h4>Stage-Linked Escrow Discipline</h4>
+          <p>You never pay blindly ahead of site progress—each milestone is verified with photos.</p>
+        </div>
+      </div>
+      <div class="process-trust__item">
+        <span class="process-trust__icon">✓</span>
+        <div>
+          <h4>Zero Hidden Escalations</h4>
+          <p>Your locked per-sqft contract shields you from surprise change orders or mid-build inflation.</p>
+        </div>
+      </div>
+      <div class="process-trust__item">
+        <span class="process-trust__icon">✓</span>
+        <div>
+          <h4>Guaranteed Timeline Credits</h4>
+          <p>Handover dates are contractual—if we miss a milestone, delay credits apply automatically.</p>
+        </div>
       </div>
     </div>
 

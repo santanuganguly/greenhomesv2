@@ -6,12 +6,12 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
 <section class="estimator">
   <div class="container">
     <div class="estimator__head">
-      <span class="gh-eyebrow">Cost estimator</span>
+      <span class="gh-eyebrow">Cost Estimator</span>
       <h1>Get a realistic construction estimate in 60 seconds</h1>
-      <p style="color:var(--gh-ink-soft);margin-top:12px;">Four quick questions. We use the same rates our contracts are priced at, based on 120+ projects in North Bengal.</p>
+      <p>Four quick questions using the same locked per-sqft rates our turnkey contracts are built on across North Bengal.</p>
     </div>
 
-    <div class="estimator__steps" id="estSteps">
+    <div class="estimator__steps" id="estSteps" aria-hidden="true">
       <div class="estimator__step-dot is-active" data-step="0"></div>
       <div class="estimator__step-dot" data-step="1"></div>
       <div class="estimator__step-dot" data-step="2"></div>
@@ -19,7 +19,7 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
       <div class="estimator__step-dot" data-step="4"></div>
     </div>
 
-    <div class="estimator__step-title" id="estStepTitle" style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gh-green-700); margin-bottom: 20px; text-align: center;">Step 1 of 4: What are you building?</div>
+    <div class="estimator__step-title" id="estStepTitle" aria-live="polite">Step 1 of 4: What are you building?</div>
 
     <form class="estimator__panel" id="estForm">
       <input type="hidden" name="_csrf" value="<?= htmlspecialchars(csrf_token()) ?>" />
@@ -27,7 +27,7 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
       <!-- Step 1: BHK / type -->
       <div class="estimator__step is-active" data-step="0">
         <h2>What are you building?</h2>
-        <p class="help">Pick the option closest to your project. You can refine later.</p>
+        <p class="help">Pick the option closest to your project. You can refine specifications later.</p>
         <div class="option-grid option-grid--3">
           <div class="option">
             <input type="radio" name="bhk_type" id="bhk-2" value="2BHK" />
@@ -43,7 +43,7 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
           </div>
           <div class="option">
             <input type="radio" name="bhk_type" id="bhk-villa" value="villa" />
-            <label for="bhk-villa"><span class="option__title">Villa</span><span class="option__sub">3 floors, custom</span></label>
+            <label for="bhk-villa"><span class="option__title">Villa</span><span class="option__sub">3 floors, bespoke</span></label>
           </div>
           <div class="option">
             <input type="radio" name="bhk_type" id="bhk-duplex" value="duplex" />
@@ -62,10 +62,10 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
         <p class="help">Total square feet across all floors. Roughly: built-up = carpet area × 1.3.</p>
         <div class="gh-field">
           <label for="est-sqft">Built-up area (sqft)</label>
-          <input type="number" id="est-sqft" name="plot_size" min="500" max="20000" step="100" value="1800" required style="font-size: 18px; font-weight: 700; color: var(--gh-green-900); text-align: center;" />
+          <input type="number" id="est-sqft" name="plot_size" min="500" max="20000" step="100" value="1800" required style="font-size: 1.25rem; font-weight: 700; color: var(--gh-green-900); text-align: center;" />
           <div style="margin-top: 16px; padding: 0 4px;">
-            <input type="range" id="est-sqft-slider" min="500" max="10000" step="100" value="1800" style="width: 100%; height: 6px; background: var(--gh-line); border-radius: 3px; cursor: pointer; accent-color: var(--gh-green-700);" />
-            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--gh-muted); margin-top: 8px;">
+            <input type="range" id="est-sqft-slider" min="500" max="10000" step="100" value="1800" aria-label="Built-up area slider" />
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--gh-muted); margin-top: 8px;">
               <span>500 sqft</span>
               <span>5,000 sqft</span>
               <span>10,000 sqft</span>
@@ -73,25 +73,25 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
           </div>
         </div>
         <div class="gh-mt-4" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="1000">1,000</button>
-          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="1500">1,500</button>
-          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="2000">2,000</button>
-          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="3000">3,000</button>
-          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="4500">4,500</button>
+          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="1000">1,000 sqft</button>
+          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="1500">1,500 sqft</button>
+          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="2000">2,000 sqft</button>
+          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="3000">3,000 sqft</button>
+          <button type="button" class="gh-btn gh-btn--ghost gh-btn--sm" data-sqft="4500">4,500 sqft</button>
         </div>
       </div>
 
       <!-- Step 3: Package -->
       <div class="estimator__step" data-step="2">
         <h2>Which package fits?</h2>
-        <p class="help">All packages include design, materials, labor, and project management. Higher tiers add finish quality and customisation.</p>
-        <div class="option-grid option-grid--2" style="grid-template-columns:1fr 1fr;">
+        <p class="help">All packages include design, materials, labor, and project management. Higher tiers elevate architectural finishes and automation.</p>
+        <div class="option-grid option-grid--2">
           <div class="option">
             <input type="radio" name="package" id="pk-essential" value="essential" />
-            <label for="pk-essential" style="align-items: flex-start; text-align: left; padding: 20px;">
-              <span class="option__title" style="font-size: 16px;">Essential Plan</span>
-              <span class="option__sub" style="font-weight: 700; color: var(--gh-green-700); margin-top: 4px; font-size: 14px;">₹1,950 / sqft</span>
-              <ul style="margin-top: 10px; padding-left: 16px; font-size: 11px; color: var(--gh-ink-soft); line-height: 1.4; list-style-type: disc;">
+            <label for="pk-essential" class="option__pkg-label">
+              <span class="option__title">Essential Plan</span>
+              <span class="option__pkg-rate">₹1,950 / sqft</span>
+              <ul class="option__pkg-list">
                 <li>Affordable, Reliable &amp; Functional</li>
                 <li>Standard brick, sand &amp; cement</li>
                 <li>Inclusive of GST</li>
@@ -100,23 +100,23 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
           </div>
           <div class="option">
             <input type="radio" name="package" id="pk-comfort" value="comfort" checked />
-            <label for="pk-comfort" style="align-items: flex-start; text-align: left; padding: 20px;">
-              <span class="option__title" style="font-size: 16px;">Comfort Plan <span class="gh-pill gh-pill--gold" style="margin-left:6px;">Popular</span></span>
-              <span class="option__sub" style="font-weight: 700; color: var(--gh-green-700); margin-top: 4px; font-size: 14px;">₹2,100 / sqft</span>
-              <ul style="margin-top: 10px; padding-left: 16px; font-size: 11px; color: var(--gh-ink-soft); line-height: 1.4; list-style-type: disc;">
+            <label for="pk-comfort" class="option__pkg-label">
+              <span class="option__title">Comfort Plan <span class="gh-pill gh-pill--gold" style="margin-left:6px;">Popular</span></span>
+              <span class="option__pkg-rate">₹2,100 / sqft</span>
+              <ul class="option__pkg-list">
                 <li>Balanced Design &amp; Quality</li>
-                <li>Premium sand, cement &amp; steel</li>
+                <li>Premium sand, cement &amp; Fe550 steel</li>
                 <li>Inclusive of GST</li>
               </ul>
             </label>
           </div>
           <div class="option">
             <input type="radio" name="package" id="pk-elegance" value="elegance" />
-            <label for="pk-elegance" style="align-items: flex-start; text-align: left; padding: 20px;">
-              <span class="option__title" style="font-size: 16px;">Elegance Plan</span>
-              <span class="option__sub" style="font-weight: 700; color: var(--gh-green-700); margin-top: 4px; font-size: 14px;">₹2,250 / sqft</span>
-              <ul style="margin-top: 10px; padding-left: 16px; font-size: 11px; color: var(--gh-ink-soft); line-height: 1.4; list-style-type: disc;">
-                <li>Stylish, High Quality Finishes</li>
+            <label for="pk-elegance" class="option__pkg-label">
+              <span class="option__title">Elegance Plan</span>
+              <span class="option__pkg-rate">₹2,250 / sqft</span>
+              <ul class="option__pkg-list">
+                <li>Stylish, High-Quality Finishes</li>
                 <li>Full modular kitchen &amp; chimneys</li>
                 <li>Inclusive of GST</li>
               </ul>
@@ -124,12 +124,12 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
           </div>
           <div class="option">
             <input type="radio" name="package" id="pk-signature" value="signature" />
-            <label for="pk-signature" style="align-items: flex-start; text-align: left; padding: 20px;">
-              <span class="option__title" style="font-size: 16px;">Signature Plan</span>
-              <span class="option__sub" style="font-weight: 700; color: var(--gh-green-700); margin-top: 4px; font-size: 14px;">₹2,500 / sqft</span>
-              <ul style="margin-top: 10px; padding-left: 16px; font-size: 11px; color: var(--gh-ink-soft); line-height: 1.4; list-style-type: disc;">
-                <li>Premium Stylish &amp; High Quality Finishes</li>
-                <li>Smart home automation &amp; luxury fittings</li>
+            <label for="pk-signature" class="option__pkg-label">
+              <span class="option__title">Signature Plan</span>
+              <span class="option__pkg-rate">₹2,500 / sqft</span>
+              <ul class="option__pkg-list">
+                <li>Flagship Luxury Architectural Finishes</li>
+                <li>Smart home automation &amp; fittings</li>
                 <li>Inclusive of GST</li>
               </ul>
             </label>
@@ -140,9 +140,9 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
       <!-- Step 4: City -->
       <div class="estimator__step" data-step="3">
         <h2>Where is the project?</h2>
-        <p class="help">We currently build across North Bengal.</p>
+        <p class="help">We build across Siliguri, the Dooars, and the hills of North Bengal.</p>
         <div class="gh-field">
-          <label for="est-city">City</label>
+          <label for="est-city">City / Region</label>
           <select id="est-city" name="city" required>
             <option value="Siliguri" selected>Siliguri</option>
             <option value="Matigara">Matigara</option>
@@ -161,7 +161,7 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
       <!-- Step 5: Result -->
       <div class="estimator__step" data-step="4">
         <h2>Your estimate</h2>
-        <p class="help">A preliminary range based on our standard rates. The final quote depends on site conditions, design, and finishes — we'll firm it up after a free site visit.</p>
+        <p class="help">A preliminary range based on our locked rates. The final contract depends on soil conditions, custom elevations, and finishes—we firm it up after a complimentary site visit.</p>
         <div id="estResult" class="estimate-result" style="display:none;">
           <h3>Estimated construction cost</h3>
           <div class="estimate-result__range" id="estRange">—</div>
@@ -173,15 +173,15 @@ gh_header(['title' => 'Cost Estimator', 'active' => 'estimator', 'css' => 'estim
             <div class="estimate-result__row"><span>Type</span><span id="estBhk">—</span></div>
           </div>
         </div>
-        <div id="estError" style="display:none;" class="gh-form__error"></div>
+        <div id="estError" style="display:none;" class="gh-form__error" role="alert"></div>
         <div class="estimate-result__actions" id="estActions" style="display:none;">
           <?php if ($user): ?>
             <a href="/quote/new" class="gh-btn gh-btn--gold gh-btn--lg" id="estQuoteBtn">Save &amp; request a quote →</a>
           <?php else: ?>
             <a href="/login?next=/quote/new" class="gh-btn gh-btn--gold gh-btn--lg">Log in to save &amp; request a quote →</a>
           <?php endif; ?>
-          <a href="/contact" class="gh-btn gh-btn--ghost gh-btn--lg" style="background:transparent;border-color:rgba(255,255,255,.6);color:#fff;">Talk to an expert</a>
-          <button type="button" class="gh-btn gh-btn--ghost gh-btn--lg" id="estRestart" style="background:transparent;border-color:rgba(255,255,255,.6);color:#fff;">Start over</button>
+          <a href="/contact" class="gh-btn gh-btn--primary gh-btn--lg">Talk to an expert</a>
+          <button type="button" class="gh-btn gh-btn--ghost gh-btn--lg" id="estRestart">Start over</button>
         </div>
       </div>
 

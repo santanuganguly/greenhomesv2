@@ -149,5 +149,12 @@
     showStep(current);
   });
 
+  // Pre-select package if passed via ?package=essential|comfort|elegance|signature
+  const initialPkg = new URLSearchParams(window.location.search).get('package');
+  if (initialPkg) {
+    const pkgRadio = form.querySelector(`input[name="package"][value="${CSS.escape(initialPkg)}"]`);
+    if (pkgRadio) pkgRadio.checked = true;
+  }
+
   showStep(0);
 })();

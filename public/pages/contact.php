@@ -50,11 +50,11 @@ gh_header(['title' => 'Contact', 'active' => 'contact', 'css' => 'contact']);
   <div class="container">
     <div class="gh-section__head contact-head">
       <span class="gh-eyebrow">Contact</span>
-      <h1>Talk to a Senior project manager</h1>
-      <p>No sales reps, no scripts. The same person who'll run your project is the person who'll pick up.</p>
+      <h1>Talk to a senior project manager</h1>
+      <p>No sales reps, no scripts. The same engineer who runs your site is the person who picks up.</p>
     </div>
 
-    <!-- Quick action links for mobile & desktop touch -->
+    <!-- Quick action links -->
     <div class="contact-quick-bar" aria-label="Direct contact channels">
       <a class="contact-quick-btn" href="tel:<?= htmlspecialchars($cleanPhone) ?>" aria-label="Call <?= htmlspecialchars($companyPhone) ?>">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,46 +78,47 @@ gh_header(['title' => 'Contact', 'active' => 'contact', 'css' => 'contact']);
     </div>
 
     <div class="contact-grid">
-      <form class="contact-form gh-form" method="post" action="/contact" novalidate>
+      <form class="contact-form gh-form" method="post" action="/contact" aria-labelledby="contact-form-title">
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars(csrf_token()) ?>" />
-        
+
         <?php if ($ok): ?>
-          <div class="gh-form__ok" role="alert" aria-live="polite">
+          <div class="gh-form__ok" role="status" aria-live="polite">
             <strong>Inquiry logged.</strong> Our engineering team will review your project details and follow up.
           </div>
         <?php endif; ?>
-        
+
         <?php if ($err): ?>
           <div class="gh-form__error" role="alert" aria-live="assertive">
             <?= htmlspecialchars($err) ?>
           </div>
         <?php endif; ?>
 
-        <div class="contact-form__legend">Talk to a Senior Project Manager</div>
+        <div class="contact-form__legend" id="contact-form-title">Talk to a Senior Project Manager</div>
 
         <div class="gh-form__row gh-form__row--2">
           <div class="gh-field">
             <label for="c-name">Full Name <span class="gh-required" aria-hidden="true">*</span></label>
-            <input 
-              id="c-name" 
-              name="name" 
-              type="text" 
-              required 
-              autocomplete="name" 
+            <input
+              id="c-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
               enterkeyhint="next"
               placeholder="e.g. Ronit Sharma"
               value="<?= htmlspecialchars($name) ?>" />
           </div>
           <div class="gh-field">
             <label for="c-email">Email Address <span class="gh-required" aria-hidden="true">*</span></label>
-            <input 
-              id="c-email" 
-              name="email" 
-              type="email" 
-              required 
-              autocomplete="email" 
-              autocapitalize="none" 
-              spellcheck="false" 
+            <input
+              id="c-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
               enterkeyhint="next"
               placeholder="name@example.com"
               value="<?= htmlspecialchars($email) ?>" />
@@ -127,39 +128,39 @@ gh_header(['title' => 'Contact', 'active' => 'contact', 'css' => 'contact']);
         <div class="gh-form__row gh-form__row--2">
           <div class="gh-field">
             <label for="c-phone">Phone Number</label>
-            <input 
-              id="c-phone" 
-              name="phone" 
-              type="tel" 
-              autocomplete="tel" 
-              inputmode="tel" 
+            <input
+              id="c-phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
               enterkeyhint="next"
-              placeholder="+91 98765 43210" 
+              placeholder="+91 98765 43210"
               value="<?= htmlspecialchars($phone) ?>" />
           </div>
           <div class="gh-field">
             <label for="c-subject">Subject</label>
-            <input 
-              id="c-subject" 
-              name="subject" 
-              type="text" 
+            <input
+              id="c-subject"
+              name="subject"
+              type="text"
               enterkeyhint="next"
-              placeholder="e.g. 3 BHK construction in Siliguri" 
+              placeholder="e.g. 3 BHK construction in Siliguri"
               value="<?= htmlspecialchars($subject) ?>" />
           </div>
         </div>
 
         <div class="gh-field">
           <label for="c-body">Project Details / Message <span class="gh-required" aria-hidden="true">*</span></label>
-          <textarea 
-            id="c-body" 
-            name="body" 
-            required 
+          <textarea
+            id="c-body"
+            name="body"
+            required
             enterkeyhint="send"
             placeholder="Tell us about your plot location, expected size, timeline, or any questions you have..."><?= htmlspecialchars($body) ?></textarea>
         </div>
 
-        <button class="gh-btn gh-btn--primary" type="submit">
+        <button class="gh-btn gh-btn--primary gh-btn--lg" type="submit">
           <span>Talk to a Senior Project Manager</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -184,7 +185,7 @@ gh_header(['title' => 'Contact', 'active' => 'contact', 'css' => 'contact']);
             <strong>Email:</strong><br/>
             <a href="mailto:<?= htmlspecialchars($emailAddr) ?>"><?= htmlspecialchars($emailAddr) ?></a>
           </p>
-          <p style="font-size:13px;color:var(--gh-muted);margin-top:10px;">
+          <p style="font-size:0.82rem;color:var(--gh-muted);margin-top:10px;">
             Expect a direct callback or WhatsApp reply within 1–2 hours during business hours.
           </p>
         </div>
@@ -198,7 +199,7 @@ gh_header(['title' => 'Contact', 'active' => 'contact', 'css' => 'contact']);
             Office &amp; Hours
           </h3>
           <p><?= htmlspecialchars($address) ?></p>
-          <p style="font-size:13px;color:var(--gh-muted);margin-top:8px;">
+          <p style="font-size:0.82rem;color:var(--gh-muted);margin-top:8px;">
             <strong>Hours:</strong> Mon–Sat · 10:00 AM – 7:00 PM IST
           </p>
         </div>
@@ -212,16 +213,10 @@ gh_header(['title' => 'Contact', 'active' => 'contact', 'css' => 'contact']);
             </svg>
             Follow Our Projects
           </h3>
-          <p style="font-size:13.5px;color:var(--gh-ink-soft);margin-bottom:12px;">See live site construction photos, material walkthroughs, and finished homes:</p>
+          <p style="font-size:0.86rem;color:var(--gh-ink-soft);margin-bottom:12px;">See live site construction photos, material walkthroughs, and finished homes:</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="https://www.facebook.com/profile.php?id=61593082011180" target="_blank" rel="noopener noreferrer" class="gh-btn gh-btn--sm" style="display:inline-flex;align-items:center;gap:6px;background:rgba(21,83,65,0.08);color:var(--gh-green-900);border:1px solid var(--gh-line);">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              <span>Facebook</span>
-            </a>
-            <a href="https://www.instagram.com/greenhomessprojects/" target="_blank" rel="noopener noreferrer" class="gh-btn gh-btn--sm" style="display:inline-flex;align-items:center;gap:6px;background:rgba(21,83,65,0.08);color:var(--gh-green-900);border:1px solid var(--gh-line);">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-              <span>Instagram</span>
-            </a>
+            <a href="https://www.facebook.com/profile.php?id=61593082011180" target="_blank" rel="noopener noreferrer" class="gh-btn gh-btn--ghost gh-btn--sm">Facebook ↗</a>
+            <a href="https://www.instagram.com/greenhomessprojects/" target="_blank" rel="noopener noreferrer" class="gh-btn gh-btn--ghost gh-btn--sm">Instagram ↗</a>
           </div>
         </div>
 
