@@ -148,7 +148,7 @@
   margin-top: 8px;
 }
 
-.contact-card a {
+.contact-card a:not(.gh-btn) {
   color: var(--gh-green-800);
   font-weight: 600;
   display: inline-flex;
@@ -157,9 +157,41 @@
   padding: 2px 0;
 }
 
-.contact-card a:hover {
+.contact-card a:not(.gh-btn):hover {
   color: var(--gh-green-900);
   text-decoration: underline;
+}
+
+.contact-social-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.contact-card .contact-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-block-size: 44px;
+  background: var(--gh-bg-soft);
+  color: var(--gh-green-900);
+  border: 1.5px solid var(--gh-line-strong);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contact-card .contact-social-btn:hover {
+  background: var(--gh-gold);
+  border-color: var(--gh-gold);
+  color: var(--gh-green-950);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--gh-shadow-sm);
 }
 
 .contact-map-wrapper {
