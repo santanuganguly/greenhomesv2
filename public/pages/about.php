@@ -148,9 +148,9 @@ gh_header(['title' => 'About Green Homes: Construction Division of Green Hill Gr
   padding: 108px 0;
   text-align: center;
   color: #ffffff;
-  background: linear-gradient(rgba(7, 25, 18, 0.84), rgba(7, 25, 18, 0.90)), url('/assets/img/about-home-evening.jpg?v=2') center 40% / cover no-repeat;
+  background: linear-gradient(rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)), rgba(var(--gh-deep-rgb), max(0.86, var(--gh-overlay-alpha)))), url('/assets/img/about-home-evening.jpg?v=2') center 40% / cover no-repeat;
   overflow: hidden;
-  border-top: 2px solid var(--gh-gold);
+  border-top: 3px solid var(--gh-green-500);
 }
 
 .about-cta h2 {
@@ -171,7 +171,7 @@ gh_header(['title' => 'About Green Homes: Construction Division of Green Hill Gr
 }
 
 .about-cta__tagline {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   font-size: 0.92rem;
   font-weight: 500;
   margin: 0 auto 36px;

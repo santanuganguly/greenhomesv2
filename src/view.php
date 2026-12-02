@@ -54,9 +54,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/theme.css?v=8" />
+<link rel="stylesheet" href="/assets/css/theme.css?v=13" />
 <?php if (!empty($data['css'])): ?>
-<link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($data['css']) ?>.css?v=8" />
+<link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($data['css']) ?>.css?v=13" />
 <?php endif; ?>
 <meta name="google-site-verification" content="mDPNFwpTTJaWW1rNSbBk4Tts_BFhB0si-rBSf5yeeNM" />
 </head>
@@ -169,10 +169,11 @@ function gh_footer(): void
     </div>
   </div>
 </footer>
-<script src="/assets/js/animations.js?v=7" defer></script>
-<script src="/assets/js/header.js?v=7" defer></script>
+<script src="/assets/js/animations.js?v=13" defer></script>
+<script src="/assets/js/header.js?v=13" defer></script>
+<script src="/assets/js/theme-tuner.js?v=13" defer></script>
 <?php if (!empty($GLOBALS['gh_page_js'])): ?>
-<script src="/assets/js/<?= htmlspecialchars($GLOBALS['gh_page_js']) ?>.js?v=7" defer></script>
+<script src="/assets/js/<?= htmlspecialchars($GLOBALS['gh_page_js']) ?>.js?v=13" defer></script>
 <?php endif; ?>
 <a href="https://wa.me/919046665254" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 448 512" aria-hidden="true">

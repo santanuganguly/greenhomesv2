@@ -131,7 +131,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top var(--in-oklab), rgba(7, 25, 18, 0.28) 0%, transparent 55%);
+  background: linear-gradient(to top var(--in-oklab), rgba(27, 104, 80, 0.28) 0%, transparent 55%);
   pointer-events: none;
 }
 

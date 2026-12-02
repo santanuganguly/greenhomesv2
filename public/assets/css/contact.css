@@ -186,9 +186,9 @@
 }
 
 .contact-card .contact-social-btn:hover {
-  background: var(--gh-gold);
-  border-color: var(--gh-gold);
-  color: var(--gh-green-950);
+  background: var(--gh-green-600);
+  border-color: var(--gh-green-600);
+  color: #ffffff;
   text-decoration: none;
   transform: translateY(-1px);
   box-shadow: var(--gh-shadow-sm);

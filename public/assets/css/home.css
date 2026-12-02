@@ -1,6 +1,6 @@
 /* Green Homes V3.5 — Modern Editorial Bento & Hairline Architectural Luxury */
 
-/* ---------- Full-Bleed Atmospheric Hero ---------- */
+/* ---------- Full-Bleed #2FA37F Jade Architectural Hero ---------- */
 .hero {
   position: relative;
   min-block-size: min(900px, 100svh);
@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: var(--gh-green-950);
+  background-color: var(--gh-green-500);
   color: #ffffff;
   isolation: isolate;
 }
@@ -24,7 +24,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
-  filter: saturate(0.88) contrast(1.06);
+  filter: saturate(0.95) contrast(1.04);
 }
 
 .hero__scrim {
@@ -32,9 +32,8 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 70% 60% at 22% 45% var(--in-oklab), rgba(6, 21, 15, 0.35), rgba(6, 21, 15, 0.88)),
-    linear-gradient(108deg var(--in-oklab), rgba(6, 21, 15, 0.94) 0%, rgba(6, 21, 15, 0.76) 54%, rgba(6, 21, 15, 0.62) 100%),
-    linear-gradient(to top var(--in-oklab), rgba(6, 21, 15, 0.9) 0%, transparent 40%);
+    radial-gradient(ellipse 75% 65% at 22% 45% var(--in-oklab), rgba(var(--gh-hero-rgb), calc(var(--gh-overlay-alpha) * 0.72)), rgba(var(--gh-deep-rgb), var(--gh-overlay-alpha))),
+    linear-gradient(108deg var(--in-oklab), rgba(var(--gh-deep-rgb), var(--gh-overlay-alpha)) 0%, rgba(var(--gh-hero-rgb), calc(var(--gh-overlay-alpha) * 0.85)) 100%);
 }
 
 .hero__grid {
@@ -57,7 +56,7 @@
 }
 
 .hero .gh-eyebrow {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
 }
 
 .hero h1 {
@@ -70,7 +69,7 @@
 
 .hero h1 em {
   font-style: italic;
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   font-weight: 500;
 }
 
@@ -122,7 +121,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   font-weight: 700;
   margin-bottom: 3px;
 }
@@ -133,12 +132,12 @@
   font-weight: 500;
 }
 
-/* Smoked Obsidian Glass Consultation Panel */
+/* Frosted #2FA37F Glass Consultation Panel */
 .hero__form-card {
-  background: rgba(8, 26, 19, 0.82);
-  backdrop-filter: saturate(150%) blur(24px);
+  background: rgba(var(--gh-deep-rgb), var(--gh-glass-alpha));
+  backdrop-filter: saturate(145%) blur(24px);
   color: #ffffff;
-  border: 1px solid rgba(230, 207, 161, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-top: 3px solid var(--gh-gold);
   border-radius: var(--gh-radius);
   padding: 34px 30px;
@@ -154,7 +153,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   margin-bottom: 10px;
 }
 
@@ -187,8 +186,8 @@
 
 .hero__form-card .gh-field input:focus {
   background: rgba(255, 255, 255, 0.14);
-  border-color: var(--gh-gold-light);
-  box-shadow: 0 0 0 3px rgba(201, 161, 86, 0.26);
+  border-color: var(--gh-gold);
+  box-shadow: 0 0 0 3px rgba(47, 163, 127, 0.28);
 }
 
 .hero__form-note {
@@ -340,7 +339,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top var(--in-oklab), rgba(6, 21, 15, 0.94) 0%, rgba(6, 21, 15, 0.56) 52%, rgba(6, 21, 15, 0.16) 100%);
+  background: linear-gradient(to top var(--in-oklab), rgba(var(--gh-deep-rgb), var(--gh-overlay-alpha)) 0%, rgba(var(--gh-hero-rgb), calc(var(--gh-overlay-alpha) * 0.55)) 56%, rgba(var(--gh-hero-rgb), 0.14) 100%);
 }
 
 .bento-card__top {
@@ -357,12 +356,12 @@
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--gh-gold-light);
-  background: rgba(6, 21, 15, 0.76);
+  color: #ffffff;
+  background: rgba(var(--gh-hero-rgb), var(--gh-glass-alpha));
   backdrop-filter: blur(8px);
   padding: 5px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(230, 207, 161, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .bento-card__tag {
@@ -403,7 +402,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   font-weight: 700;
   font-size: 0.88rem;
   letter-spacing: 0.02em;
@@ -497,7 +496,7 @@
 }
 
 .pillar-cell:hover .pillar-cell__icon svg {
-  stroke: var(--gh-gold-light);
+  stroke: var(--gh-gold);
 }
 
 .pillar-cell h3 {
@@ -554,9 +553,9 @@
 }
 
 .pkg-card--featured {
-  background: linear-gradient(160deg var(--in-oklab), var(--gh-green-950) 0%, var(--gh-green-800) 100%);
+  background: linear-gradient(155deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)) 0%, var(--gh-green-950) 100%);
   color: #ffffff;
-  border-color: var(--gh-gold);
+  border-color: var(--gh-green-500);
   border-top: 3px solid var(--gh-gold);
   box-shadow: var(--gh-shadow-md);
 }
@@ -581,7 +580,7 @@
 }
 
 .pkg-card--featured .pkg-card__tier {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
 }
 
 .pkg-card h3 {
@@ -638,7 +637,7 @@
 }
 
 .pkg-card--featured li::before {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
 }
 
 .pkg-card .gh-btn {
@@ -848,14 +847,15 @@
   color: var(--gh-ink-soft);
 }
 
-/* ---------- Deep Forest Blueprint Lead Band ---------- */
+/* ---------- #2FA37F Jade Blueprint Lead Band ---------- */
 .lead-band {
   background-color: var(--gh-green-950);
   background-image:
-    radial-gradient(ellipse 60% 70% at 15% 20% var(--in-oklab), rgba(45, 138, 103, 0.18), transparent 65%),
-    linear-gradient(rgba(201, 161, 86, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 161, 86, 0.05) 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px;
+    radial-gradient(ellipse 65% 75% at 18% 22% var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)), transparent 68%),
+    linear-gradient(155deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)), rgba(var(--gh-deep-rgb), 0.94)),
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
   color: #ffffff;
   padding: 88px 0;
 }
@@ -875,7 +875,7 @@
 }
 
 .lead-band .gh-eyebrow {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
 }
 
 .lead-band h2 {
@@ -907,14 +907,14 @@
 }
 
 .lead-band__points span {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   font-weight: 700;
 }
 
 .lead-band .gh-card {
-  background: rgba(12, 38, 28, 0.78);
+  background: rgba(var(--gh-deep-rgb), var(--gh-glass-alpha));
   backdrop-filter: blur(18px);
-  border: 1px solid rgba(230, 207, 161, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--gh-radius);
   padding: 34px;
   box-shadow: var(--gh-shadow-lg);
@@ -950,8 +950,8 @@
 .lead-band .gh-field select:focus,
 .lead-band .gh-field textarea:focus {
   background: rgba(255, 255, 255, 0.14);
-  border-color: var(--gh-gold-light);
-  box-shadow: 0 0 0 3px rgba(201, 161, 86, 0.25);
+  border-color: var(--gh-gold);
+  box-shadow: 0 0 0 3px rgba(47, 163, 127, 0.28);
 }
 
 .lead-band .gh-form__ok {

@@ -178,7 +178,7 @@
 .option input:checked + label {
   border-color: var(--gh-green-900);
   background: var(--gh-surface);
-  box-shadow: 0 0 0 3px rgba(198, 159, 89, 0.25);
+  box-shadow: 0 0 0 3px rgba(47, 163, 127, 0.28);
 }
 
 .option__title {
@@ -231,8 +231,8 @@
 /* Result Card */
 .estimate-result {
   background:
-    linear-gradient(135deg var(--in-oklab), var(--gh-green-950) 0%, var(--gh-green-800) 100%);
-  border: 1px solid var(--gh-gold);
+    linear-gradient(135deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)) 0%, var(--gh-green-950) 100%);
+  border: 1px solid var(--gh-green-500);
   color: #ffffff;
   padding: 36px 32px;
   border-radius: var(--gh-radius);
@@ -241,7 +241,7 @@
 }
 
 .estimate-result h3 {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   font-family: var(--font-body);
   text-transform: uppercase;
   font-size: 0.75rem;

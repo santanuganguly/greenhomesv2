@@ -8,39 +8,44 @@
   --in-oklab: ;
   --in-oklch: ;
 
-  /* Architectural Forest & Warm Limestone Palette */
-  --gh-green-950: #06150f;
-  --gh-green-900: #0c261c;
-  --gh-green-800: #133b2c;
-  --gh-green-700: #1a543e;
-  --gh-green-600: #226d51;
-  --gh-green-500: #2d8a67;
-  --gh-green-200: #c3dcd1;
-  --gh-green-100: #e8f1ec;
-  --gh-green-50: #f3f7f4;
+  /* #2FA37F Jade Green, Warm Limestone & Champagne Brass Palette */
+  --gh-hero-rgb: 47, 163, 127;
+  --gh-deep-rgb: 22, 84, 65;
+  --gh-overlay-alpha: 0.78;
+  --gh-glass-alpha: 0.84;
 
-  /* Champagne Brass */
-  --gh-gold: #c9a156;
-  --gh-gold-light: #e6cfa1;
-  --gh-gold-dark: #97702c;
+  --gh-green-950: #165441;
+  --gh-green-900: #1b6850;
+  --gh-green-800: #227c60;
+  --gh-green-700: #248466;
+  --gh-green-600: #2fa37f;
+  --gh-green-500: #2fa37f;
+  --gh-green-200: #bce7d9;
+  --gh-green-100: #e7f6f1;
+  --gh-green-50: #f3fbf8;
 
-  /* Warm Alabaster / Travertine Surfaces */
-  --gh-bg: #faf8f4;
-  --gh-bg-soft: #f2ede3;
+  /* Champagne Brass Accent (complements #2FA37F backgrounds) */
+  --gh-gold: #d6b166;
+  --gh-gold-light: #ebd094;
+  --gh-gold-dark: #1d6e54;
+
+  /* Warm Alabaster / Limestone Surfaces */
+  --gh-bg: #faf9f6;
+  --gh-bg-soft: #f1f6f4;
   --gh-surface: #ffffff;
-  --gh-line: #e2dcd0;
-  --gh-line-strong: #c9c1b2;
-  --gh-border-input: #80796e;
+  --gh-line: #dce6e2;
+  --gh-line-strong: #bfd1ca;
+  --gh-border-input: #6e857d;
 
   /* Ink Hierarchy (WCAG AA >= 4.5:1) */
-  --gh-ink: #121a16;
-  --gh-ink-soft: #414b46;
-  --gh-muted: #56605b;
+  --gh-ink: #16241f;
+  --gh-ink-soft: #3f524c;
+  --gh-muted: #536660;
 
   /* Layered Architectural Elevation */
-  --gh-shadow-sm: 0 1px 2px rgba(6, 21, 15, 0.04), 0 4px 12px rgba(6, 21, 15, 0.04);
-  --gh-shadow-md: 0 6px 18px rgba(6, 21, 15, 0.06), 0 16px 36px rgba(6, 21, 15, 0.07);
-  --gh-shadow-lg: 0 16px 40px rgba(6, 21, 15, 0.12), 0 28px 64px rgba(6, 21, 15, 0.14);
+  --gh-shadow-sm: 0 1px 2px rgba(22, 84, 65, 0.05), 0 4px 12px rgba(22, 84, 65, 0.05);
+  --gh-shadow-md: 0 6px 18px rgba(22, 84, 65, 0.08), 0 16px 36px rgba(22, 84, 65, 0.08);
+  --gh-shadow-lg: 0 16px 40px rgba(22, 84, 65, 0.14), 0 28px 64px rgba(22, 84, 65, 0.14);
 
   --gh-radius: 16px;
   --gh-radius-sm: 10px;
@@ -236,9 +241,9 @@ p {
   top: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to bottom var(--in-oklab), rgba(6, 21, 15, 0.68), rgba(6, 21, 15, 0));
+  background: linear-gradient(to bottom var(--in-oklab), rgba(var(--gh-deep-rgb), var(--gh-overlay-alpha)), rgba(var(--gh-hero-rgb), 0));
   backdrop-filter: none;
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
   box-shadow: none;
 }
 
@@ -254,8 +259,8 @@ p {
 
 .gh-header--transparent .gh-btn--primary {
   background: var(--gh-gold);
-  color: var(--gh-green-950) !important;
-  box-shadow: 0 2px 12px rgba(201, 161, 86, 0.32);
+  color: #10382b !important;
+  box-shadow: 0 2px 12px rgba(22, 84, 65, 0.28);
 }
 
 .gh-header--transparent .gh-btn--primary:hover {
@@ -505,40 +510,41 @@ p {
 }
 
 .gh-btn--primary {
-  background: var(--gh-green-900);
+  background: linear-gradient(135deg var(--in-oklab), var(--gh-green-600) 0%, var(--gh-green-800) 100%);
   color: #ffffff !important;
-  box-shadow: 0 2px 10px rgba(12, 38, 28, 0.18);
+  box-shadow: 0 3px 12px rgba(47, 163, 127, 0.24);
 }
 
 .gh-btn--primary:hover {
-  background: var(--gh-green-800);
+  background: linear-gradient(135deg var(--in-oklab), var(--gh-green-800) 0%, var(--gh-green-950) 100%);
   color: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(12, 38, 28, 0.24);
+  box-shadow: 0 6px 18px rgba(47, 163, 127, 0.32);
 }
 
 .gh-btn--ghost {
   background: transparent;
   color: var(--gh-green-900);
-  border-color: var(--gh-green-800);
+  border-color: var(--gh-green-600);
 }
 
 .gh-btn--ghost:hover {
-  background: var(--gh-green-900);
+  background: var(--gh-green-600);
   color: #ffffff;
 }
 
 .gh-btn--gold {
   background: var(--gh-gold);
-  color: var(--gh-green-950) !important;
+  color: #10382b !important;
   font-weight: 700;
-  box-shadow: 0 4px 16px rgba(201, 161, 86, 0.28);
+  box-shadow: 0 4px 16px rgba(22, 84, 65, 0.24);
 }
 
 .gh-btn--gold:hover {
   background: var(--gh-gold-light);
-  color: var(--gh-green-950) !important;
+  color: #10382b !important;
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(22, 84, 65, 0.32);
 }
 
 .gh-btn--lg {
@@ -755,9 +761,9 @@ p {
 
 /* ---------- Architectural Footer ---------- */
 .gh-footer {
-  background: var(--gh-green-950);
-  color: rgba(255, 255, 255, 0.82);
-  border-top: 2px solid var(--gh-gold);
+  background: linear-gradient(170deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)) 0%, rgba(var(--gh-deep-rgb), max(0.88, var(--gh-overlay-alpha))) 100%);
+  color: rgba(255, 255, 255, 0.9);
+  border-top: 3px solid var(--gh-green-500);
   margin-top: auto;
 }
 
@@ -789,7 +795,7 @@ p {
 }
 
 .gh-footer h4 {
-  color: var(--gh-gold-light);
+  color: var(--gh-gold);
   margin-bottom: 16px;
   font-size: 0.75rem;
   letter-spacing: 0.16em;
