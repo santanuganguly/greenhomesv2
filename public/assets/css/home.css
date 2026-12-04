@@ -553,9 +553,9 @@
 }
 
 .pkg-card--featured {
-  background: linear-gradient(155deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)) 0%, var(--gh-green-950) 100%);
+  background: linear-gradient(155deg var(--in-oklab), #155341 0%, #0b2a21 100%);
   color: #ffffff;
-  border-color: var(--gh-green-500);
+  border-color: var(--gh-gold);
   border-top: 3px solid var(--gh-gold);
   box-shadow: var(--gh-shadow-md);
 }

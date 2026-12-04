@@ -231,8 +231,8 @@
 /* Result Card */
 .estimate-result {
   background:
-    linear-gradient(135deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)) 0%, var(--gh-green-950) 100%);
-  border: 1px solid var(--gh-green-500);
+    linear-gradient(135deg var(--in-oklab), #155341 0%, #0b2a21 100%);
+  border: 1px solid var(--gh-gold);
   color: #ffffff;
   padding: 36px 32px;
   border-radius: var(--gh-radius);

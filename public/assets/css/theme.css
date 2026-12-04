@@ -761,9 +761,9 @@ p {
 
 /* ---------- Architectural Footer ---------- */
 .gh-footer {
-  background: linear-gradient(170deg var(--in-oklab), rgba(var(--gh-hero-rgb), var(--gh-overlay-alpha)) 0%, rgba(var(--gh-deep-rgb), max(0.88, var(--gh-overlay-alpha))) 100%);
+  background: linear-gradient(170deg var(--in-oklab), #124838 0%, #08291f 100%);
   color: rgba(255, 255, 255, 0.9);
-  border-top: 3px solid var(--gh-green-500);
+  border-top: 2px solid var(--gh-gold);
   margin-top: auto;
 }
 
