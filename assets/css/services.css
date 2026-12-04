@@ -1,0 +1,207 @@
+/* Green Homes V3 — Services Page Architectural Styles */
+
+.svc-hero {
+  padding: 76px 0 56px;
+  background: var(--gh-bg-soft);
+  border-bottom: 1px solid var(--gh-line);
+}
+
+.svc-hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.svc-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-line);
+  border-radius: 999px;
+  color: var(--gh-green-900);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--gh-shadow-sm);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.svc-hero__pill:hover {
+  border-color: var(--gh-gold);
+  background: var(--gh-green-900);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.svc {
+  padding: 84px 0;
+  border-bottom: 1px solid var(--gh-line);
+  overflow-x: clip;
+}
+
+.svc:nth-of-type(odd) {
+  background: var(--gh-bg);
+}
+
+.svc:nth-of-type(even) {
+  background: var(--gh-surface);
+}
+
+.svc__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.svc:nth-of-type(even) .svc__grid {
+  direction: rtl;
+}
+
+.svc:nth-of-type(even) .svc__grid > * {
+  direction: ltr;
+}
+
+@media (max-width: 920px) {
+  .svc {
+    padding: 60px 0;
+  }
+  .svc__grid {
+    grid-template-columns: 1fr !important;
+    direction: ltr !important;
+    gap: 32px;
+  }
+}
+
+.svc__checklist {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  margin: 22px 0 30px;
+  padding: 20px 0;
+  border-top: 1px solid var(--gh-line);
+  border-bottom: 1px solid var(--gh-line);
+}
+
+@media (max-width: 600px) {
+  .svc__checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+.svc__checklist li {
+  padding-left: 24px;
+  position: relative;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--gh-ink-soft);
+}
+
+.svc__checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gh-gold-dark);
+  font-weight: 700;
+}
+
+.svc__art {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--gh-radius);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--gh-line);
+  box-shadow: var(--gh-shadow-lg);
+}
+
+.svc__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top var(--in-oklab), rgba(27, 104, 80, 0.28) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.svc:hover .svc__art img {
+  transform: scale(1.04);
+}
+
+/* Consultation Section at Bottom */
+.svc-consultation {
+  padding: 92px 0;
+  background: var(--gh-bg-soft);
+}
+
+.svc-consultation .hero__grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 52px;
+  align-items: center;
+  position: relative;
+}
+
+@media (max-width: 920px) {
+  .svc-consultation {
+    padding: 64px 0;
+  }
+  .svc-consultation .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.svc-consultation .hero__form-card {
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-line);
+  border-top: 4px solid var(--gh-gold);
+  border-radius: var(--gh-radius);
+  padding: 34px 30px;
+  box-shadow: var(--gh-shadow-lg);
+}
+
+.svc-consultation .hero__form-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  color: var(--gh-green-900);
+}
+
+.svc-consultation .hero__image-wrapper {
+  margin-top: 26px;
+  border-radius: var(--gh-radius);
+  overflow: hidden;
+  border: 1px solid var(--gh-line);
+  box-shadow: var(--gh-shadow-md);
+  aspect-ratio: 16 / 10;
+}
+
+.svc-consultation .hero__image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.svc-consultation .hero__image-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc__art img,
+  .svc-consultation .hero__image-wrapper img {
+    transition: none;
+  }
+}

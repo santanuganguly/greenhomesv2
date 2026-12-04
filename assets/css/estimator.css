@@ -1,0 +1,298 @@
+/* Green Homes V3 — Cost Estimator Architectural Studio Styles */
+
+.estimator {
+  padding: 68px 0 96px;
+  background: var(--gh-bg);
+  min-height: calc(100vh - 78px);
+}
+
+.estimator__head {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.estimator__head p {
+  color: var(--gh-ink-soft);
+  margin-top: 12px;
+  font-size: 1.03rem;
+}
+
+.estimator__steps {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.estimator__step-dot {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--gh-line-strong);
+  transition: background-color 0.22s ease, width 0.22s ease;
+}
+
+.estimator__step-dot.is-active {
+  background: var(--gh-gold);
+  width: 60px;
+}
+
+.estimator__step-dot.is-done {
+  background: var(--gh-green-900);
+}
+
+.estimator__step-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gh-gold-dark);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.estimator__panel {
+  background: var(--gh-surface);
+  border: 1px solid var(--gh-line);
+  border-top: 4px solid var(--gh-gold);
+  border-radius: var(--gh-radius);
+  padding: 44px;
+  max-width: 760px;
+  margin: 0 auto;
+  box-shadow: var(--gh-shadow-md);
+}
+
+@media (max-width: 640px) {
+  .estimator__panel {
+    padding: 28px 20px;
+  }
+}
+
+.estimator__panel h2 {
+  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem);
+  margin-bottom: 8px;
+}
+
+.estimator__panel p.help {
+  color: var(--gh-ink-soft);
+  margin-bottom: 26px;
+  font-size: 0.94rem;
+}
+
+.estimator__step {
+  display: none;
+}
+
+.estimator__step.is-active {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .estimator__step.is-active {
+    animation: estStepIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes estStepIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.option-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.option-grid--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.option-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.option-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 720px) {
+  .option-grid--3,
+  .option-grid--4 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .option-grid--2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .option-grid--3,
+  .option-grid--4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.option {
+  position: relative;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 18px;
+  border: 1.5px solid var(--gh-line);
+  border-radius: var(--gh-radius-sm);
+  background: var(--gh-bg);
+  cursor: pointer;
+  text-align: center;
+  min-block-size: 94px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.option label:hover {
+  border-color: var(--gh-gold);
+  background: var(--gh-surface);
+}
+
+.option input:focus-visible + label {
+  outline: 3px solid var(--gh-gold);
+  outline-offset: 2px;
+}
+
+.option input:checked + label {
+  border-color: var(--gh-green-900);
+  background: var(--gh-surface);
+  box-shadow: 0 0 0 3px rgba(47, 163, 127, 0.28);
+}
+
+.option__title {
+  font-weight: 700;
+  color: var(--gh-green-900);
+  font-size: 1rem;
+}
+
+.option__sub {
+  font-size: 0.78rem;
+  color: var(--gh-muted);
+}
+
+.option__pkg-label {
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: 22px !important;
+  justify-content: flex-start !important;
+}
+
+.option__pkg-rate {
+  font-weight: 700;
+  color: var(--gh-gold-dark);
+  margin-top: 4px;
+  font-size: 0.92rem;
+}
+
+.option__pkg-list {
+  margin-top: 10px;
+  padding-left: 16px;
+  font-size: 0.78rem;
+  color: var(--gh-ink-soft);
+  line-height: 1.5;
+  list-style-type: disc;
+}
+
+.estimator__nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gh-line);
+  gap: 12px;
+}
+
+.estimator__nav .gh-btn {
+  min-width: 130px;
+}
+
+/* Result Card */
+.estimate-result {
+  background:
+    linear-gradient(135deg var(--in-oklab), #155341 0%, #0b2a21 100%);
+  border: 1px solid var(--gh-gold);
+  color: #ffffff;
+  padding: 36px 32px;
+  border-radius: var(--gh-radius);
+  margin-bottom: 24px;
+  box-shadow: var(--gh-shadow-md);
+}
+
+.estimate-result h3 {
+  color: var(--gh-gold);
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+
+.estimate-result__range {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.estimate-result__sub {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 6px;
+  font-size: 0.92rem;
+}
+
+.estimate-result__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.9rem;
+}
+
+.estimate-result__row span:first-child {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.estimate-result__row span:last-child {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.estimate-result__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Range slider styling */
+#est-sqft-slider {
+  width: 100%;
+  height: 6px;
+  background: var(--gh-line);
+  border-radius: 3px;
+  accent-color: var(--gh-green-900);
+  cursor: pointer;
+}
